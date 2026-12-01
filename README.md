@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Workflow parser, DAG scheduler, isolated runner adapter, artifact ledger. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with declarative synthetic jobs, validate DAG, dispatch to restricted local fixtures and record exact exit status; use isolated workers and bounded retries; never treat skipped steps as pass.
+
+### Executable acceptance workload
+Run success, failure, cancellation and zero-step workflows; compare dependency ordering and record artifacts by digest.
+
+### Formal obligations
+Dependency safety, evidence integrity and terminal-state correctness. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Dispatch latency, workflow throughput and artifact overhead. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
